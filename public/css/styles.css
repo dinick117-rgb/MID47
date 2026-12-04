@@ -1,0 +1,3942 @@
+:root {
+  --bg-page: #f9f1e4;
+  --bg-soft: #fff8ed;
+
+  --card-bg: #ffffff;
+  --card-bg-strong: #fff4c9;
+
+  --pink: #ff6e8e;
+  --dark: #474447;
+  --yellow: #ffc91e;
+  --green: #8ebb17;
+  --blue: #2f89f9;
+
+  --text: #474447;
+  --muted: #6b6669;
+
+  --line: rgba(71, 68, 71, 0.15);
+  --shadow: rgba(71, 68, 71, 0.14);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Manrope", sans-serif;
+  background: var(--bg-page);
+  color: var(--text);
+  padding-top: 76px;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.page-shell {
+  width: min(1440px, 100%);
+  margin: 0 auto;
+  background: var(--bg-page);
+  min-height: 100vh;
+}
+
+/* =========================
+   BARRA SUPERIOR
+   ========================= */
+
+.topbar {
+    background: var(--pink);
+    color: #f9f1e4;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 38px;
+
+    position: fixed;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(1440px, 100%);
+    z-index: 9999;
+}
+
+.brand-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none !important;
+  color: inherit !important;
+}
+
+.brand-mark {
+  width: 40px;
+  height: 40px;
+  background-image: url("../images/logosf.png");
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.brand-mark.small {
+  width: 35px;
+  height: 35px;
+}
+
+.brand-name,
+.footer-title {
+  font-family: "Libre Baskerville", serif;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  font-size: clamp(1.7rem, 2vw, 2.4rem);
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.top-actions a {
+  color: #f9f1e4;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(249, 241, 228, 0.3);
+  text-decoration: none;
+  transition: 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn-green {
+  background: var(--yellow);
+  color: var(--dark);
+  border-color: transparent;
+}
+
+/* =========================
+   CONTENIDO PRINCIPAL
+   ========================= */
+
+.main-content {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 22px 24px 0;
+}
+
+.nav-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 26px;
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+.main-nav a {
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1rem;
+  position: relative;
+}
+
+.main-nav a:first-child {
+  font-weight: 800;
+}
+
+.main-nav a:hover {
+  color: var(--pink);
+}
+
+/* =========================
+   BUSCADOR
+   ========================= */
+
+.search-box {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(71, 68, 71, 0.25);
+  border-radius: 999px;
+  min-width: 390px;
+  padding: 0 10px 0 14px;
+  height: 48px;
+}
+
+.search-icon {
+  color: var(--blue);
+  font-size: 1.3rem;
+  margin-right: 8px;
+  font-weight: 800;
+}
+
+.search-box input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.95rem;
+  outline: none;
+}
+
+.search-box button {
+  background: var(--blue);
+  color: #ffffff;
+  border: 0;
+  border-radius: 999px;
+  height: 36px;
+  padding: 0 18px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.search-box button:hover {
+  transform: translateY(-1px);
+}
+
+/* =========================
+   HERO
+   ========================= */
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.2fr 0.95fr;
+  align-items: stretch;
+  min-height: 180px;
+  gap: 24px;
+  margin-bottom: 20px;
+}
+
+.hero-copy {
+  padding: 8px 4px 0 0;
+}
+
+.hero-copy h1 {
+  font-family: "Libre Baskerville", serif;
+  font-size: clamp(2.2rem, 4vw, 4rem);
+  line-height: 0.96;
+  letter-spacing: -0.01em;
+  max-width: 660px;
+  margin-bottom: 18px;
+}
+
+.hero-copy p {
+  max-width: 620px;
+  font-size: 1.02rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.hero-image {
+  position: relative;
+  min-height: 170px;
+  background: linear-gradient(
+    180deg,
+    rgba(254, 79, 118, 0.08),
+    rgba(47, 137, 249, 0.15)
+  ) center/cover no-repeat;
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.hero-overlay {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 14px;
+  color: var(--dark);
+  font-weight: 800;
+  padding: 10px 18px;
+  font-size: 1.02rem;
+}
+
+/* =========================
+   FILTROS
+   ========================= */
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 12px 14px;
+  background: rgba(255, 255, 255, 0.45);
+  border: 1px solid rgba(71, 68, 71, 0.18);
+  border-radius: 999px;
+  margin-bottom: 28px;
+}
+
+.chip {
+  background: transparent;
+  border: 1px solid rgba(71, 68, 71, 0.3);
+  color: var(--dark);
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.chip:hover {
+  border-color: var(--pink);
+  color: var(--pink);
+}
+
+.chip.active {
+  background: var(--pink);
+  color: #ffffff;
+  border-color: var(--pink);
+}
+
+/* =========================
+   SECCIONES
+   ========================= */
+
+.section-block {
+  margin-bottom: 34px;
+}
+
+.section-block h2 {
+  font-family: "Libre Baskerville", serif;
+  font-size: clamp(1.7rem, 2vw, 2.5rem);
+  letter-spacing: -0.05em;
+  margin-bottom: 18px;
+  color: var(--dark);
+}
+
+/* =========================
+   TARJETAS
+   ========================= */
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+ .restaurant-card[hidden],
+ .section-block[hidden] {
+   display: none !important;
+ }
+
+.section-block.filtered-category h2 {
+  display: none;
+}
+
+.restaurant-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--card-bg);
+  border-radius: 18px;
+  border: 2px solid rgba(254, 79, 118, 0.15);
+  overflow: hidden;
+  box-shadow: 0 4px 14px var(--shadow);
+  transition: 0.2s ease;
+}
+
+.restaurant-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px var(--shadow);
+}
+
+.featured-card {
+  background: var(--card-bg-strong);
+  border-color: rgba(142, 187, 23, 0.35);
+}
+
+.card-image {
+  height: 210px;
+  background-color: #f1ecec;
+  background-size: cover;
+  background-position: center;
+}
+
+.card-body {
+  padding: 14px 18px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.card-title-row h3 {
+  font-weight: 800;
+  font-size: 1.15rem;
+  line-height: 1.2;
+}
+
+/* =========================
+   TIPOS DE COMIDA
+   ========================= */
+
+.food-type {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin-top: 2px;
+}
+
+.food-churro {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  background-image: url("../images/churro.png");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.food-marquesita {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  background-image: url("../images/marquesita.png");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.food-mexicana {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  background-image: url("../images/mexicana.png");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.food-yucateca {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  background-image: url("../images/tamal.png");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.food-mediterranea {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  background-image: url("../images/mediterranea.png");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.food-cafeteria {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  background-image: url("../images/cafeteria.png");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.food-asiatica {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  background-image: url("../images/asiatica.png");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+/* =========================
+   INFORMACIÓN DE TARJETAS
+   ========================= */
+
+.meta-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  color: var(--green);
+  font-weight: 700;
+}
+
+.location-row {
+  font-weight: 500;
+  color: var(--muted);
+  gap: 6px;
+}
+
+.price-row {
+  margin-top: 2px;
+  color: var(--pink);
+  font-weight: 800;
+  font-size: 1rem;
+}
+
+/* =========================
+   BOTÓN DE TARJETA
+   ========================= */
+
+.card-button {
+  margin-top: 10px;
+  background: var(--green);
+  border: none;
+  border-radius: 999px;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.9rem;
+  padding: 12px 16px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.card-button:hover {
+  background: var(--blue);
+  transform: translateY(-1px);
+}
+
+/* =========================
+   FOOTER
+   ========================= */
+
+.site-footer {
+  background: var(--pink);
+  color: #ffffff;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  padding: 28px 32px 18px;
+  margin-top: 40px;
+}
+
+.footer-branding {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.footer-branding .brand-mark {
+  margin-top: 8px;
+}
+
+.footer-title {
+  color: #ffffff;
+}
+
+.footer-subtitle {
+  font-size: 0.9rem;
+  color: rgba(249, 241, 228, 0.9);
+  margin-top: 6px;
+  line-height: 1.35;
+}
+
+.footer-links {
+  display: flex;
+  gap: 56px;
+  padding-top: 8px;
+}
+
+.footer-links h4 {
+  font-size: 0.9rem;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: rgba(255, 201, 30, 0.95);
+}
+
+.footer-links ul {
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  color: rgba(249, 241, 228, 0.95);
+  font-size: 0.92rem;
+}
+
+.footer-links a {
+  color: inherit;
+  text-decoration: none;
+  transition: 0.2s ease;
+}
+
+.footer-links a:hover {
+  color: var(--pink);
+}
+
+.main-nav a.color1,
+.main-nav a.color1:hover {
+  color: #ffffff;
+}
+
+/* =========================
+   BARRA LEGAL
+   ========================= */
+
+.legal-bar {
+  background: var(--pink);
+  color: #ffffff;
+  text-align: center;
+  padding: 14px 18px;
+  font-size: 0.82rem;
+}
+
+/* =========================
+   RESPONSIVE
+   ========================= */
+
+@media (max-width: 1100px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .nav-row,
+  .topbar,
+  .site-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .top-actions {
+    width: 100%;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+
+  .search-box {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .card-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .main-content {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .topbar,
+  .site-footer {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+}
+.page-content {
+  min-height: 340px;
+  padding-top: 48px;
+  padding-bottom: 48px;
+}
+
+.page-content h1 {
+  margin-bottom: 12px;
+}
+
+.page-content p {
+  max-width: 650px;
+  margin-bottom: 24px;
+}
+
+.scroll-to-top {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 1000;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--pink, #d94f69);
+  color: #fff;
+  font-size: 1.5rem;
+  font-weight: 800;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition: opacity 0.2s ease, visibility 0.2s ease, transform 0.2s ease;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+}
+
+.scroll-to-top.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* PÁGINA SOBRE MID */
+
+.about-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 50px 20px;
+}
+
+.about-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.about-header h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.about-header p {
+    font-size: 1.15rem;
+    color: var(--muted);
+    max-width: 700px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+.about-card {
+    background: var(--card-bg);
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 10px 25px var(--shadow);
+    border: 1px solid var(--line);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.about-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px var(--shadow);
+}
+
+.about-icon {
+    font-size: 2rem;
+    margin-bottom: 15px;
+}
+
+.about-card h3 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.about-card p {
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.about-banner {
+    background: var(--pink);
+    color: var(--dark);
+    padding: 35px;
+    border-radius: 14px;
+    text-align: center !important;
+    box-shadow: 0 10px 25px var(--shadow);
+}
+
+.about-banner h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.about-banner p {
+    font-size: 1rem;
+    opacity: 0.85;
+    margin: 0;
+    text-align: center;
+    max-width: none;
+}
+
+
+/* PÁGINA DE ACCESO */
+
+.access-container {
+    max-width: 520px;
+    margin: 20px auto 50px;
+}
+
+.access-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.access-heading h1 {
+    font-family: 'Libre Baskerville', serif;
+    color: var(--dark);
+    font-size: 2rem;
+    margin-bottom: 12px;
+}
+
+.access-heading p {
+    color: var(--muted);
+}
+
+.access-card {
+    background: var(--card-bg);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 8px 25px var(--shadow);
+}
+
+.access-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.access-tab {
+    border: none;
+    padding: 13px;
+    border-radius: 30px;
+    background: var(--bg-soft);
+    color: var(--dark);
+    font-family: 'Manrope', sans-serif;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.access-tab.active {
+    background: var(--pink);
+    color: white;
+}
+
+.access-form h2 {
+    font-family: 'Libre Baskerville', serif;
+    color: var(--dark);
+    margin-bottom: 10px;
+}
+
+.access-form p {
+    color: var(--muted);
+    margin-bottom: 25px;
+}
+
+.access-form label {
+    display: block;
+    font-weight: 700;
+    color: var(--dark);
+    margin: 15px 0 8px;
+}
+
+.access-form input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    font-family: 'Manrope', sans-serif;
+    font-size: 14px;
+    outline: none;
+}
+
+.access-form input:focus {
+    border-color: var(--pink);
+}
+
+.access-submit {
+    width: 100%;
+    border: none;
+    border-radius: 30px;
+    background: var(--green);
+    color: white;
+    padding: 14px;
+    margin-top: 25px;
+    font-family: 'Manrope', sans-serif;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.access-submit:hover {
+    background: var(--blue);
+}
+
+@media (max-width: 600px) {
+    .access-card {
+        padding: 22px;
+    }
+
+    .access-heading h1 {
+        font-size: 1.6rem;
+    }
+}
+
+
+/* =========================================
+   PÁGINA PUBLICAR NEGOCIO
+========================================= */
+
+.publish-page {
+    padding-bottom: 70px;
+}
+
+
+/* =========================================
+   PRESENTACIÓN
+========================================= */
+
+.publish-hero {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: center;
+    gap: 35px;
+    background: #f9f1e4;
+    border-radius: 22px;
+    padding: 55px 60px;
+    margin-bottom: 65px;
+    overflow: hidden;
+    position: relative;
+}
+
+.publish-hero-text {
+    max-width: 600px;
+    position: relative;
+    z-index: 2;
+}
+
+.publish-label {
+    display: inline-block;
+    color: #8ebb17;
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
+.publish-hero h1 {
+    font-family: 'Libre Baskerville', serif;
+    font-size: clamp(2rem, 4vw, 3.3rem);
+    line-height: 1.2;
+    color: #474447;
+    margin: 0 0 20px;
+}
+
+.publish-hero p {
+    color: #777078;
+    font-size: 1rem;
+    line-height: 1.8;
+    margin-bottom: 28px;
+    max-width: 500px;
+}
+
+.publish-hero-image {
+    width: 100%;
+    height: 320px;
+    border-radius: 20px;
+    overflow: hidden;
+
+    background-image: url('../images/corredorgastro.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+/* =========================================
+   ENCABEZADOS DE SECCIÓN
+========================================= */
+
+.publish-section-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.publish-section-heading h2 {
+    font-family: 'Libre Baskerville', serif;
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    color: #474447;
+    margin-bottom: 12px;
+}
+
+.publish-section-heading p {
+    color: #777078;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    text-align: center !important;
+}
+
+.publish-section-heading {
+    text-align: center;
+}
+
+.publish-section-heading h2,
+.publish-section-heading p {
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+
+/* =========================================
+   PROCESO DE REGISTRO
+========================================= */
+
+.publish-process {
+    margin-bottom: 75px;
+}
+
+.publish-steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.publish-step {
+    background: #fff;
+    border: 1px solid #eee7dc;
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow: 0 6px 20px rgba(71, 68, 71, 0.05);
+}
+
+.step-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 45px;
+    height: 45px;
+    border-radius: 12px;
+    background: #dfe7c2;
+    color: #1a3d2b;
+    font-weight: 800;
+    font-size: 0.95rem;
+    margin-bottom: 20px;
+}
+
+.publish-step h3 {
+    color: #474447;
+    font-size: 1.05rem;
+    margin-bottom: 12px;
+}
+
+.publish-step p {
+    color: #777078;
+    font-size: 0.9rem;
+    line-height: 1.7;
+}
+
+
+/* =========================================
+   FORMULARIO
+========================================= */
+
+.publish-form-section {
+    background: #fff;
+    border: 1px solid #eee7dc;
+    border-radius: 22px;
+    padding: 45px;
+    box-shadow: 0 8px 30px rgba(71, 68, 71, 0.05);
+}
+
+.publish-form {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.publish-form-group {
+    padding: 30px 0;
+    border-bottom: 1px solid #eee7dc;
+}
+
+.publish-form-group:first-child {
+    padding-top: 10px;
+}
+
+.publish-form-group h3 {
+    color: #474447;
+    font-size: 1.15rem;
+    margin-bottom: 8px;
+}
+
+.form-description {
+    color: #777078;
+    font-size: 0.88rem;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.publish-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.publish-field {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.publish-field-full {
+    grid-column: 1 / -1;
+}
+
+.publish-field label {
+    color: #474447;
+    font-size: 0.88rem;
+    font-weight: 700;
+    margin-bottom: 9px;
+}
+
+.publish-field input,
+.publish-field select,
+.publish-field textarea {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid #e5ded4;
+    border-radius: 10px;
+    padding: 13px 15px;
+    background: #fff;
+    color: #474447;
+    font-family: 'Manrope', sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.publish-field input,
+.publish-field select {
+    min-height: 48px;
+}
+
+.publish-field textarea {
+    resize: vertical;
+    min-height: 110px;
+}
+
+.publish-field input:focus,
+.publish-field select:focus,
+.publish-field textarea:focus {
+    border-color: #8ebb17;
+    box-shadow: 0 0 0 3px rgba(142, 187, 23, 0.13);
+}
+
+.publish-field input::placeholder,
+.publish-field textarea::placeholder {
+    color: #aaa3a8;
+}
+
+.publish-field input[type="file"] {
+    padding: 12px;
+    background: #faf8f4;
+}
+
+.publish-field small {
+    color: #777078;
+    font-size: 0.78rem;
+    margin-top: 8px;
+}
+
+
+/* =========================================
+   SELECTOR DE UBICACIÓN
+========================================= */
+
+.location-picker {
+    margin-top: 10px;
+}
+
+.location-description {
+    color: #777078;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    margin: 6px 0 14px;
+}
+
+#business-location-map {
+    width: 100%;
+    height: 350px;
+    border-radius: 12px;
+    overflow: hidden;
+    z-index: 1;
+    border: 1px solid #e5ded4;
+}
+
+.location-status {
+    margin-top: 10px;
+    padding: 12px 14px;
+    background: #f9f1e4;
+    border-radius: 9px;
+    color: #777078;
+    font-size: 0.85rem;
+    line-height: 1.5;
+}
+
+
+/* =========================================
+   AVISO Y BOTÓN
+========================================= */
+
+.publish-notice {
+    background: #fff8df;
+    border: 1px solid #f4df9d;
+    border-radius: 12px;
+    padding: 18px 20px;
+    color: #77652d;
+    font-size: 0.85rem;
+    line-height: 1.7;
+    margin: 30px 0 25px;
+}
+
+.publish-notice strong {
+    color: #594719;
+}
+
+.publish-submit {
+    display: block;
+    width: 100%;
+    max-width: 280px;
+    margin: 0 auto;
+    border: none;
+    cursor: pointer;
+    font-family: 'Manrope', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 800;
+    padding: 15px 22px;
+}
+
+.publish-form-note {
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+    color: #999198;
+    font-size: 0.78rem;
+    margin-top: 15px;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 850px) {
+
+    .publish-hero {
+        grid-template-columns: 1fr;
+        padding: 40px;
+    }
+
+    .publish-hero-decoration {
+        min-height: 180px;
+        max-width: 350px;
+        width: 100%;
+        margin: 0 auto;
+    }
+
+    .publish-steps {
+        grid-template-columns: 1fr;
+    }
+
+    .publish-form-section {
+        padding: 30px;
+    }
+
+}
+
+
+@media (max-width: 520px) {
+
+    .publish-hero {
+        padding: 30px 22px;
+    }
+
+    .publish-hero h1 {
+        font-size: 2rem;
+    }
+
+    .publish-form-section {
+        padding: 24px 18px;
+    }
+
+    .publish-fields {
+        grid-template-columns: 1fr;
+    }
+
+    .publish-field-full {
+        grid-column: auto;
+    }
+
+    #business-location-map {
+        height: 300px;
+    }
+
+    .publish-submit {
+        max-width: 100%;
+    }
+
+}
+
+
+/* =====================================
+   EXPLORADOR DE RESTAURANTES
+===================================== */
+
+.restaurants-page {
+    padding-bottom: 40px;
+}
+
+.restaurants-heading {
+    margin-bottom: 25px;
+}
+
+.restaurants-heading h1 {
+    margin-bottom: 10px;
+}
+
+.restaurants-tools {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.restaurants-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--card-bg);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 0 15px;
+    flex: 1;
+}
+
+.restaurants-search span {
+    font-size: 1.5rem;
+    color: var(--muted);
+}
+
+.restaurants-search input {
+    width: 100%;
+    padding: 13px 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-family: 'Manrope', sans-serif;
+}
+
+.restaurants-tools select {
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--card-bg);
+    font-family: 'Manrope', sans-serif;
+    color: var(--text);
+}
+
+/* Distribución del mapa y resultados */
+
+.restaurants-explorer {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 20px;
+    align-items: stretch;
+}
+
+.restaurants-map-container,
+.restaurants-results {
+    background: var(--card-bg);
+    border-radius: 14px;
+    box-shadow: 0 5px 18px var(--shadow);
+    overflow: hidden;
+}
+
+.map-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 18px;
+}
+
+.map-heading h2,
+.results-heading h2 {
+    font-size: 1.1rem;
+}
+
+.map-heading span {
+    color: var(--muted);
+    font-size: 0.8rem;
+}
+
+#restaurants-map {
+    width: 100%;
+    height: 520px;
+    z-index: 1;
+}
+
+.map-footer {
+    padding: 12px 18px;
+    font-size: 0.8rem;
+    color: var(--muted);
+}
+
+/* Listado de restaurantes */
+
+.restaurants-results {
+    min-height: 590px;
+}
+
+.results-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 18px;
+    border-bottom: 1px solid var(--line);
+}
+
+.results-heading p {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+#results-count {
+    background: var(--bg-soft);
+    border-radius: 20px;
+    padding: 6px 12px;
+    font-weight: 700;
+}
+
+.restaurants-list {
+    padding: 18px;
+}
+
+.restaurants-empty {
+    min-height: 350px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 25px;
+}
+
+.restaurants-empty span {
+    font-size: 2.5rem;
+    color: var(--green);
+    margin-bottom: 12px;
+}
+
+.restaurants-empty h3 {
+    margin-bottom: 8px;
+}
+
+.restaurants-empty p {
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    max-width: 280px;
+}
+
+/* Diseño adaptable */
+
+@media (max-width: 850px) {
+    .restaurants-explorer {
+        grid-template-columns: 1fr;
+    }
+
+    #restaurants-map {
+        height: 400px;
+    }
+
+    .restaurants-results {
+        min-height: auto;
+    }
+}
+
+@media (max-width: 520px) {
+    .restaurants-tools {
+        flex-direction: column;
+    }
+
+    .map-heading {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    #restaurants-map {
+        height: 350px;
+    }
+}
+
+/* =====================================================
+   MID 47 - AJUSTES FINALES RESPONSIVE Y ACCESO
+   Conserva los estilos originales del resto del sitio.
+===================================================== */
+
+/* ---------- HEADER EN ESCRITORIO ---------- */
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.topbar .main-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+}
+
+.topbar .main-nav a,
+.topbar .main-nav a.color1,
+.topbar .main-nav a.color1:hover {
+    color: #ffffff;
+}
+
+.topbar .top-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 18px;
+    width: auto;
+}
+
+/* El botón solo aparece en pantallas pequeñas */
+.topbar .menu-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 6px;
+    width: 46px;
+    height: 42px;
+    padding: 7px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.topbar .menu-toggle span {
+    display: block;
+    width: 28px;
+    height: 3px;
+    border-radius: 5px;
+    background: #ffffff;
+}
+
+/* ---------- HEADER HAMBURGUESA ---------- */
+@media screen and (max-width: 900px) {
+    body {
+        padding-top: 76px;
+    }
+
+    .topbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        transform: none;
+        width: 100%;
+        padding: 14px 20px;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0;
+    }
+
+    .topbar .menu-toggle {
+        display: flex;
+    }
+
+    .topbar .main-nav,
+    .topbar .top-actions {
+        display: none;
+    }
+
+    .topbar.menu-open .main-nav {
+        display: flex;
+        order: 3;
+        width: 100%;
+        flex-direction: column;
+        align-items: center;
+        gap: 18px;
+        padding: 20px 0 12px;
+    }
+
+    .topbar.menu-open .top-actions {
+        display: flex;
+        order: 4;
+        width: 100%;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        padding: 8px 0 18px;
+    }
+
+    .topbar.menu-open .top-actions a {
+        text-align: center;
+    }
+}
+
+@media screen and (max-width: 420px) {
+    .topbar {
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+
+    .brand-mark {
+        width: 36px;
+        height: 36px;
+    }
+
+    .brand-name {
+        font-size: 1.55rem;
+    }
+}
+
+/* ---------- PÁGINA DE ACCESO ---------- */
+body.access-page {
+    margin: 0;
+    padding-top: 0 !important;
+    min-height: 100svh;
+    height: 100svh;
+    overflow: hidden;
+}
+
+.access-page .page-shell {
+    width: 100%;
+    max-width: 1440px;
+    height: 100svh;
+    min-height: 0;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+}
+
+/* El header es fijo; reservamos su espacio dentro del área principal */
+.access-page .main-content.page-content {
+    width: 100%;
+    max-width: none;
+    height: 100svh;
+    min-height: 0;
+    flex: 1 1 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 112px 24px 18px;
+    box-sizing: border-box;
+}
+
+.access-page .access-container {
+    width: 100%;
+    max-width: 680px;
+    margin: 0 auto;
+}
+
+.access-page .access-heading {
+    text-align: center;
+    margin: 0 0 14px;
+}
+
+.access-page .access-heading h1 {
+    font-family: 'Libre Baskerville', serif;
+    color: var(--dark);
+    font-size: clamp(26px, 3vw, 38px);
+    line-height: 1.2;
+    margin: 0 0 6px;
+}
+
+.access-page .access-heading p {
+    max-width: none;
+    color: var(--muted);
+    margin: 0;
+    line-height: 1.4;
+}
+
+.access-page .access-card {
+    width: 100%;
+    padding: 22px 36px;
+    background: var(--card-bg);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    box-shadow: 0 8px 25px var(--shadow);
+    box-sizing: border-box;
+}
+
+.access-page .access-form {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+/* Respeta el hidden que agrega Blade al formulario inactivo */
+.access-page .access-form[hidden] {
+    display: none !important;
+}
+
+.access-page .access-form h2 {
+    font-family: 'Libre Baskerville', serif;
+    color: var(--dark);
+    font-size: 25px;
+    line-height: 1.25;
+    margin: 0 0 2px;
+}
+
+.access-page .access-form > p:not(.register-link) {
+    color: var(--muted);
+    margin: 0 0 5px;
+    line-height: 1.4;
+}
+
+.access-page .access-form label {
+    display: block;
+    color: var(--dark);
+    font-weight: 700;
+    margin: 3px 0 0;
+}
+
+.access-page .access-form input {
+    width: 100%;
+    height: 43px;
+    padding: 9px 14px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    font-family: 'Manrope', sans-serif;
+    font-size: 14px;
+    outline: none;
+    box-sizing: border-box;
+    margin: 0;
+}
+
+.access-page .access-form input:focus {
+    border-color: var(--pink);
+}
+
+.access-page .register-link {
+    color: var(--muted);
+    margin: 5px 0;
+    line-height: 1.4;
+}
+
+.access-page .register-link a {
+    color: #6b21a8;
+    font-weight: 700;
+}
+
+.access-page .access-submit {
+    width: 100%;
+    border: 0;
+    border-radius: 30px;
+    background: var(--green);
+    color: #ffffff;
+    padding: 12px 14px;
+    margin-top: 3px;
+    font-family: 'Manrope', sans-serif;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.access-page .access-submit:hover {
+    background: var(--blue);
+}
+
+.access-page .alert {
+    margin-bottom: 12px;
+    padding: 10px 14px;
+    border-radius: 9px;
+    font-size: 0.9rem;
+}
+
+.access-page .alert-error {
+    background: #fff0f0;
+    color: #a12626;
+}
+
+.access-page .alert-success {
+    background: #eff9e8;
+    color: #426b19;
+}
+
+/* En acceso ocultamos el footer para aprovechar la altura */
+.access-page .site-footer,
+.access-page .legal-bar,
+.access-page footer {
+    display: none !important;
+}
+
+/* Pantallas de laptop con poca altura */
+@media screen and (max-height: 800px) {
+    .access-page .main-content.page-content {
+        padding-top: 105px;
+        padding-bottom: 10px;
+    }
+
+    .access-page .access-heading {
+        margin-bottom: 9px;
+    }
+
+    .access-page .access-heading h1 {
+        font-size: 29px;
+    }
+
+    .access-page .access-card {
+        padding: 15px 30px;
+    }
+
+    .access-page .access-form {
+        gap: 3px;
+    }
+
+    .access-page .access-form h2 {
+        font-size: 23px;
+    }
+
+    .access-page .access-form input {
+        height: 39px;
+    }
+}
+
+/* Celulares */
+@media screen and (max-width: 600px) {
+    .access-page .main-content.page-content {
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+
+    .access-page .access-container {
+        max-width: 500px;
+    }
+
+    .access-page .access-heading h1 {
+        font-size: 25px;
+    }
+
+    .access-page .access-card {
+        padding: 17px 20px;
+    }
+
+    .access-page .access-form h2 {
+        font-size: 21px;
+    }
+}
+
+/* En ventanas extremadamente bajas permitimos scroll para no cortar campos */
+@media screen and (max-height: 620px) {
+    body.access-page {
+        height: auto;
+        min-height: 100svh;
+        overflow-y: auto;
+    }
+
+    .access-page .page-shell {
+        height: auto;
+        min-height: 100svh;
+    }
+
+    .access-page .main-content.page-content {
+        height: auto;
+        min-height: 100svh;
+        flex: none;
+        padding-top: 112px;
+        padding-bottom: 24px;
+    }
+}
+
+/* Menú del usuario */
+.user-menu {
+    position: relative;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    list-style: none;
+    color: var(--dark);
+    font-weight: 700;
+}
+
+.user-info::-webkit-details-marker {
+    display: none;
+}
+
+.user-avatar {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--yellow);
+    border-radius: 50%;
+    font-weight: 800;
+}
+
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    list-style: none;
+    color: #fff;
+    font-weight: 700;
+}
+
+.user-name {
+    color: #fff;
+    font-size: 17px;
+}
+
+/* Ventana desplegable */
+.user-dropdown {
+    position: absolute;
+    top: calc(100% + 12px);
+
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+
+    width: 230px;
+    padding: 16px;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+    z-index: 1001;
+}
+
+.user-dropdown p {
+    margin: 0 0 14px;
+    color: var(--dark);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Cerrar sesión */
+.logout-button {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid var(--pink);
+    border-radius: 10px;
+    background: transparent;
+    color: var(--pink);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.logout-button:hover {
+    background: var(--pink);
+    color: white;
+}
+.info-corredor {
+    margin: 2rem 0;
+}
+
+.info-corredor h2 {
+    font-size: 2.2rem;
+    margin-bottom: 0.75rem;
+}
+
+.info-corredor p {
+    font-size: 1.15rem;
+    line-height: 1.7;
+    max-width: 850px;
+}
+
+
+/* =========================================
+   TEXTOS DEL HERO PRINCIPAL
+========================================= */
+
+.hero-copy {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 28px;
+}
+
+.hero-heading h1 {
+    font-family: "Libre Baskerville", serif;
+    font-size: clamp(2.2rem, 3.5vw, 3.5rem);
+    line-height: 1.15;
+    letter-spacing: -0.04em;
+    margin-bottom: 14px;
+    max-width: 600px;
+}
+
+.hero-heading .hero-subtitle {
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: var(--muted);
+    max-width: 520px;
+}
+
+.hero-info {
+    padding-left: 18px;
+    border-left: 4px solid var(--pink);
+}
+
+.hero-info h2 {
+    font-family: "Libre Baskerville", serif;
+    font-size: 1.45rem;
+    line-height: 1.3;
+    color: var(--dark);
+    margin-bottom: 12px;
+}
+
+.hero-info p {
+    max-width: 620px;
+    font-size: 0.91rem;
+    line-height: 1.75;
+    color: var(--muted);
+    text-align: left;
+    white-space: pre-line;
+}
+
+@media (max-width: 760px) {
+    .hero-copy {
+        gap: 22px;
+    }
+
+    .hero-heading h1 {
+        font-size: 2.2rem;
+    }
+
+    .hero-info h2 {
+        font-size: 1.3rem;
+    }
+}
+
+
+/* =====================================
+   LISTADO DE RESTAURANTES - PÁGINA RESTAURANTES
+===================================== */
+
+.restaurants-results .restaurants-list {
+    display: flex;
+    flex-direction: column;
+    padding: 12px 22px;
+    gap: 0;
+}
+
+/* Cada restaurante dentro de la lista */
+.restaurants-results .restaurant-card {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    padding: 22px 16px;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+/* Último elemento sin separador */
+.restaurants-results .restaurant-card:last-child {
+    border-bottom: none;
+}
+
+/* Efecto al pasar el cursor */
+.restaurants-results .restaurant-card:hover {
+    background: #f9f1e4;
+}
+
+/* Nombre */
+.restaurants-results .restaurant-card h3 {
+    margin: 0;
+    color: #474447;
+    font-family: 'Libre Baskerville', serif;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+/* Categoría */
+.restaurants-results .restaurant-card span {
+    align-self: flex-start;
+    padding: 5px 12px;
+    background: #dfe7c2;
+    color: #47601d;
+    border-radius: 20px;
+    font-size: 0.72rem;
+    font-weight: 800;
+}
+
+/* Dirección */
+.restaurants-results .restaurant-card p {
+    margin: 0;
+    color: #77716f;
+    font-size: 0.83rem;
+    line-height: 1.6;
+}
+
+/* Mensaje sin resultados */
+.restaurants-results .restaurants-empty {
+    min-height: 350px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 30px;
+}
+
+.restaurants-results .restaurants-empty span {
+    color: #ff6e8e;
+}
+
+.restaurants-results .restaurants-empty h3 {
+    color: #474447;
+    margin-bottom: 8px;
+}
+
+.restaurants-results .restaurants-empty p {
+    color: #77716f;
+    line-height: 1.6;
+    max-width: 280px;
+}
+
+/* =====================================
+   HORARIOS DE ATENCIÓN
+===================================== */
+
+.business-schedule {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 12px;
+}
+
+.schedule-day {
+    display: grid;
+    grid-template-columns: 85px 1fr 75px;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 12px;
+    background: #faf7f1;
+    border: 1px solid #eee6da;
+    border-radius: 9px;
+}
+
+.schedule-day-name strong {
+    color: #474447;
+    font-size: 0.82rem;
+    font-family: 'Manrope', sans-serif;
+}
+
+.schedule-hours {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.schedule-hours .publish-field {
+    margin: 0;
+}
+
+.schedule-hours .publish-field label {
+    font-size: 0.68rem;
+    margin-bottom: 4px;
+}
+
+.schedule-hours .publish-field input {
+    padding: 7px 8px;
+    font-size: 0.78rem;
+    min-height: 34px;
+}
+
+.schedule-closed {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    color: #77716f;
+    font-size: 0.75rem;
+    cursor: pointer;
+}
+
+.schedule-closed input {
+    accent-color: #ff6e8e;
+    margin: 0;
+}
+
+.schedule-time:disabled {
+    background: #eeeae4;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+@media (max-width: 650px) {
+    .schedule-day {
+        grid-template-columns: 1fr auto;
+        gap: 8px;
+    }
+
+    .schedule-hours {
+        grid-column: 1 / -1;
+        grid-row: 2;
+    }
+
+    .schedule-closed {
+        justify-content: flex-end;
+    }
+}
+/* Espaciado de información de contacto */
+.detail-contact-item {
+    margin-bottom: 24px;
+}
+
+.detail-contact-item h3 {
+    margin-bottom: 8px;
+}
+
+.detail-contact-item p,
+.detail-contact-item a {
+    margin-bottom: 8px;
+    line-height: 1.7;
+}
+
+.detail-contact-item:last-child {
+    margin-bottom: 0;
+}
+
+
+
+/* Indicadores exclusivos del panel de administración */
+    .admin-stats {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 22px;
+        margin: 30px 0;
+    }
+
+    .admin-stat-card {
+        position: relative;
+        padding: 26px;
+        border-radius: 18px;
+        background: #ffffff;
+        border: 1px solid #eee9e3;
+        box-shadow: 0 5px 18px rgba(40, 35, 30, 0.06);
+        overflow: hidden;
+    }
+
+    .admin-stat-card h3 {
+        margin: 0 0 15px;
+        font-family: 'Manrope', sans-serif;
+        font-size: 14px;
+        font-weight: 700;
+        color: #6d6865;
+    }
+
+    .admin-stat-card p {
+        margin: 0;
+        font-family: 'Libre Baskerville', serif;
+        font-size: 38px;
+        font-weight: 700;
+        line-height: 1.2;
+    }
+
+    .admin-stat-card::after {
+        content: '';
+        position: absolute;
+        width: 75px;
+        height: 75px;
+        right: -18px;
+        bottom: -22px;
+        border-radius: 50%;
+        opacity: 0.15;
+    }
+
+    .admin-stat-pending {
+        border-top: 4px solid #ffb547;
+    }
+
+    .admin-stat-pending p {
+        color: #d99525;
+    }
+
+    .admin-stat-pending::after {
+        background: #ffb547;
+    }
+
+    .admin-stat-approved {
+        border-top: 4px solid #8ebb17;
+    }
+
+    .admin-stat-approved p {
+        color: #6e9410;
+    }
+
+    .admin-stat-approved::after {
+        background: #8ebb17;
+    }
+
+    .admin-stat-rejected {
+        border-top: 4px solid #ff6e8e;
+    }
+
+    .admin-stat-rejected p {
+        color: #e45475;
+    }
+
+    .admin-stat-rejected::after {
+        background: #ff6e8e;
+    }
+
+    @media (max-width: 700px) {
+        .admin-stats {
+            grid-template-columns: 1fr;
+        }
+    }
+
+
+/* Ajustes del menú de usuario MID 47 */
+.top-actions {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.user-menu {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.user-dropdown {
+    display: none;
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+    left: auto;
+    transform: none;
+    width: 230px;
+    padding: 16px;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+    z-index: 10001;
+}
+
+.user-menu[open] .user-dropdown {
+    display: block;
+}
+
+.admin-link {
+    display: block;
+    margin-bottom: 12px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #f9f1e4;
+    color: #474447 !important;
+    text-decoration: none;
+    font-size: 13px !important;
+    font-weight: 700;
+}
+
+.admin-link:hover {
+    background: #dfe7c2;
+}
+
+.user-dropdown form {
+    margin: 0;
+}
+
+.user-dropdown .logout-button {
+    display: block;
+}
+
+
+/* =========================================
+   PANEL DE ADMINISTRACIÓN MID 47
+========================================= */
+
+.admin-heading {
+    width: 100%;
+    max-width: 1250px;
+    margin: 35px auto 25px;
+    padding: 0 30px;
+    box-sizing: border-box;
+}
+
+.admin-heading-label {
+    display: block;
+    margin-bottom: 10px;
+    color: #d94f70;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.admin-heading h1 {
+    margin: 0 0 12px;
+    color: #474447;
+    font-family: 'Libre Baskerville', serif;
+    font-size: 32px;
+}
+
+.admin-heading p {
+    margin: 0;
+    color: #777;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* Estadísticas */
+
+.admin-dashboard {
+    width: 100%;
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 0 30px;
+    box-sizing: border-box;
+}
+
+.admin-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.admin-stat-card {
+    min-width: 0;
+    padding: 24px;
+    border-radius: 18px;
+    box-sizing: border-box;
+}
+
+.admin-stat-card h3 {
+    margin: 0 0 14px;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.admin-stat-card p {
+    margin: 0;
+    font-size: 35px;
+    font-weight: 800;
+}
+
+.admin-stat-pending {
+    background: #fff4d6;
+    color: #946b00;
+}
+
+.admin-stat-approved {
+    background: #e5f2d5;
+    color: #47751c;
+}
+
+.admin-stat-rejected {
+    background: #ffe5e9;
+    color: #bd435d;
+}
+
+/* Solicitudes */
+
+.admin-solicitudes {
+    width: 100%;
+    max-width: 1250px;
+    margin: 40px auto 60px;
+    padding: 0 30px;
+    box-sizing: border-box;
+}
+
+.admin-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.admin-section-heading h2 {
+    margin: 0 0 10px;
+    color: #474447;
+    font-family: 'Libre Baskerville', serif;
+    font-size: 25px;
+}
+
+.admin-section-heading p {
+    margin: 0;
+    color: #777;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.admin-total {
+    flex-shrink: 0;
+    padding: 10px 16px;
+    border-radius: 30px;
+    background: #fff0f3;
+    color: #d94f70;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+/* Tarjeta de solicitud */
+
+.solicitud-card {
+    width: 100%;
+    margin-bottom: 22px;
+    padding: 25px;
+    background: #fff;
+    border: 1px solid #eee7df;
+    border-radius: 20px;
+    box-shadow: 0 5px 18px rgba(71, 68, 71, 0.06);
+    box-sizing: border-box;
+}
+
+.solicitud-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #eee7df;
+}
+
+.solicitud-etiqueta {
+    display: inline-block;
+    margin-bottom: 9px;
+    color: #d94f70;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.solicitud-header h3 {
+    margin: 0;
+    color: #474447;
+    font-family: 'Libre Baskerville', serif;
+    font-size: 22px;
+    overflow-wrap: anywhere;
+}
+
+.solicitud-seccion {
+    margin: 9px 0 0;
+    color: #777;
+    font-size: 13px;
+}
+
+.solicitud-estado {
+    flex-shrink: 0;
+    padding: 9px 14px;
+    border-radius: 30px;
+    background: #fff4d6;
+    color: #946b00;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+/* Información en columnas */
+
+.solicitud-contenido {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: 28px;
+    padding: 24px 0;
+}
+
+.solicitud-datos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.solicitud-dato {
+    min-width: 0;
+}
+
+.solicitud-dato span,
+.solicitud-descripcion > span {
+    display: block;
+    margin-bottom: 8px;
+    color: #999;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.solicitud-dato strong {
+    display: block;
+    color: #474447;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+/* Descripción */
+
+.solicitud-descripcion {
+    padding: 20px;
+    background: #f9f6ef;
+    border-radius: 15px;
+    box-sizing: border-box;
+}
+
+.solicitud-descripcion p {
+    margin: 0;
+    color: #5d595d;
+    font-size: 13px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+/* Parte inferior */
+
+.solicitud-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 18px;
+    padding-top: 18px;
+    border-top: 1px solid #eee7df;
+}
+
+.solicitud-fecha {
+    color: #999;
+    font-size: 12px;
+}
+
+/* Botones de administración */
+
+.admin-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.admin-actions form {
+    margin: 0;
+}
+
+.admin-actions button {
+    padding: 11px 18px;
+    border: none;
+    border-radius: 30px;
+    font-family: 'Manrope', sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.admin-actions button:hover {
+    transform: translateY(-2px);
+    opacity: 0.9;
+}
+
+.admin-btn-approve {
+    background: #8ebb17;
+    color: #fff;
+}
+
+.admin-btn-reject {
+    background: #ffe5e9;
+    color: #bd435d;
+}
+
+/* Estado vacío */
+
+.admin-vacio {
+    padding: 45px 25px;
+    text-align: center;
+    background: #fff;
+    border: 1px dashed #ddd;
+    border-radius: 18px;
+}
+
+.admin-vacio h3 {
+    margin: 0 0 10px;
+    color: #474447;
+    font-family: 'Libre Baskerville', serif;
+}
+
+.admin-vacio p {
+    margin: 0;
+    color: #888;
+    font-size: 14px;
+}
+
+/* Adaptación a tablet */
+
+@media (max-width: 900px) {
+
+    .admin-stats {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .admin-stat-card {
+        padding: 18px;
+    }
+
+    .admin-stat-card h3 {
+        font-size: 12px;
+    }
+
+    .admin-stat-card p {
+        font-size: 28px;
+    }
+
+    .solicitud-contenido {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+}
+
+/* Adaptación a celular */
+
+@media (max-width: 600px) {
+
+    .admin-heading,
+    .admin-dashboard,
+    .admin-solicitudes {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .admin-heading h1 {
+        font-size: 26px;
+    }
+
+    .admin-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-stat-card {
+        padding: 20px;
+    }
+
+    .admin-section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .solicitud-card {
+        padding: 18px;
+    }
+
+    .solicitud-header {
+        flex-direction: column;
+    }
+
+    .solicitud-estado {
+        align-self: flex-start;
+    }
+
+    .solicitud-datos {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .solicitud-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .admin-actions {
+        width: 100%;
+    }
+
+    .admin-actions form {
+        flex: 1;
+    }
+
+    .admin-actions button {
+        width: 100%;
+    }
+
+}
+
+
+
+/* ===== BUSCADOR MID 47 ===== */
+
+.nav-row {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding: 12px 20px;
+}
+
+.search-box {
+    position: relative;
+    width: 100%;
+    max-width: 650px;
+}
+
+.search-box input {
+    width: 100%;
+    height: 50px;
+    padding: 0 20px 0 50px;
+    border: 1px solid #e8dfd3;
+    border-radius: 30px;
+    outline: none;
+    background: #fff;
+    color: #474447;
+    font-family: 'Manrope', sans-serif;
+    font-size: 14px;
+    box-shadow: 0 4px 15px rgba(71, 68, 71, 0.06);
+    transition: all 0.25s ease;
+}
+
+.search-box input:focus {
+    border-color: #ff6e8e;
+    box-shadow: 0 4px 18px rgba(255, 110, 142, 0.15);
+}
+
+.search-box input::placeholder {
+    color: #aaa1a0;
+}
+
+.search-icon {
+    position: absolute;
+    left: 19px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 25px;
+    color: #ff6e8e;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.search-suggestions {
+    display: none;
+    position: absolute;
+    top: calc(100% + 9px);
+    left: 0;
+    right: 0;
+    z-index: 10000;
+    max-height: 300px;
+    overflow-y: auto;
+    background: #fff;
+    border: 1px solid #eee7df;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(71, 68, 71, 0.13);
+}
+
+.search-suggestion-item {
+    display: block;
+    padding: 14px 20px;
+    color: #474447;
+    font-family: 'Manrope', sans-serif;
+    font-size: 14px;
+    text-decoration: none;
+    transition: background 0.2s ease;
+}
+
+.search-suggestion-item:hover {
+    background: #f9f1e4;
+    color: #ff6e8e;
+}
+
+.search-suggestion-item + .search-suggestion-item {
+    border-top: 1px solid #f0ebe5;
+}
+
+.search-no-results {
+    padding: 16px 20px;
+    color: #888;
+    font-family: 'Manrope', sans-serif;
+    font-size: 13px;
+}
+
+@media (max-width: 600px) {
+    .nav-row {
+        padding: 10px 15px;
+    }
+
+    .search-box input {
+        height: 46px;
+        font-size: 13px;
+    }
+}
+
+
+/* ===== AJUSTE VISUAL DEL BUSCADOR ===== */
+
+.nav-row {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding: 12px 20px;
+}
+
+.search-box {
+    position: relative;
+    width: 100%;
+    max-width: 650px;
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+}
+
+.search-box input {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    height: 52px;
+    margin: 0;
+    padding: 0 20px 0 52px;
+    border: 1px solid #e8dfd3;
+    border-radius: 30px;
+    outline: none;
+    background: #fff;
+    color: #474447;
+    font-family: 'Manrope', sans-serif;
+    font-size: 14px;
+    box-shadow: 0 4px 15px rgba(71, 68, 71, 0.06);
+}
+
+.search-box input:focus {
+    border-color: #ff6e8e;
+    box-shadow: 0 4px 18px rgba(255, 110, 142, 0.15);
+}
+
+.search-icon {
+    position: absolute;
+    left: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 23px;
+    line-height: 1;
+    color: #ff6e8e;
+    z-index: 2;
+    pointer-events: none;
+}
+
+@media (max-width: 600px) {
+    .nav-row {
+        padding: 10px 15px;
+    }
+
+    .search-box input {
+        height: 46px;
+    }
+}
+
+
+/* ===== MIS RESTAURANTES ===== */
+
+.my-restaurants-page {
+    width: min(1150px, 92%);
+    margin: 0 auto;
+    padding: 65px 0 90px;
+}
+
+.my-restaurants-heading {
+    margin-bottom: 45px;
+}
+
+.my-restaurants-tag {
+    display: inline-block;
+    color: #8ebb17;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.my-restaurants-heading h1 {
+    color: #1a3d2b;
+    font-family: 'Libre Baskerville', serif;
+    font-size: clamp(30px, 5vw, 43px);
+    margin: 0 0 14px;
+}
+
+.my-restaurants-heading p {
+    color: #777;
+    font-size: 15px;
+    line-height: 1.7;
+    max-width: 600px;
+}
+
+.my-restaurants-alert {
+    background: #eaf3dc;
+    color: #315b24;
+    padding: 15px 20px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
+
+.my-restaurants-empty {
+    background: #f9f1e4;
+    border-radius: 22px;
+    padding: 55px 20px;
+    text-align: center;
+}
+
+.empty-icon {
+    font-size: 45px;
+    color: #8ebb17;
+    margin-bottom: 15px;
+}
+
+.my-restaurants-empty h2 {
+    color: #1a3d2b;
+    font-family: 'Libre Baskerville', serif;
+    font-size: 23px;
+}
+
+.my-restaurants-empty p {
+    color: #777;
+    max-width: 500px;
+    margin: 12px auto 25px;
+    line-height: 1.7;
+}
+
+.my-restaurants-publish {
+    display: inline-block;
+    padding: 13px 23px;
+    border-radius: 25px;
+    background: #8ebb17;
+    color: white;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.my-restaurants-list-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.my-restaurants-list-heading h2 {
+    color: #1a3d2b;
+    font-family: 'Libre Baskerville', serif;
+    font-size: 23px;
+}
+
+.my-restaurants-list-heading span {
+    color: #777;
+    font-size: 13px;
+}
+
+.my-restaurants-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 25px;
+}
+
+.my-restaurant-card {
+    background: white;
+    border: 1px solid #eee8df;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 5px 18px rgba(71, 68, 71, 0.06);
+}
+
+.my-restaurant-image {
+    height: 205px;
+    position: relative;
+    background: #f4f0e6;
+}
+
+.my-restaurant-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.my-restaurant-status {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    background: #eaf3dc;
+    color: #315b24;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.my-restaurant-no-image {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #999;
+    font-size: 13px;
+}
+
+.my-restaurant-content {
+    padding: 22px;
+}
+
+.my-restaurant-section {
+    color: #8ebb17;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.my-restaurant-content h3 {
+    color: #1a3d2b;
+    font-family: 'Libre Baskerville', serif;
+    font-size: 20px;
+    margin: 10px 0;
+}
+
+.my-restaurant-content p {
+    color: #777;
+    font-size: 13px;
+    line-height: 1.6;
+    min-height: 40px;
+}
+
+.my-restaurant-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.my-restaurant-view,
+.my-restaurant-config {
+    flex: 1;
+    text-align: center;
+    padding: 11px 12px;
+    border-radius: 22px;
+    font-family: 'Manrope', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.my-restaurant-view {
+    background: #1a3d2b;
+    color: white;
+}
+
+.my-restaurant-config {
+    background: #f4f0e6;
+    color: #474447;
+    border: none;
+    cursor: pointer;
+}
+
+@media (max-width: 600px) {
+    .my-restaurants-page {
+        padding: 40px 0 60px;
+    }
+
+    .my-restaurants-list-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+/* ===== FORMULARIO DE EDICIÓN DE RESTAURANTES ===== */
+
+.restaurant-edit-form {
+    max-width: 850px;
+    margin: 35px auto 70px;
+    padding: 35px;
+    background: #fff;
+    border-radius: 22px;
+    box-shadow: 0 8px 28px rgba(71, 68, 71, .07);
+}
+
+.restaurant-edit-form h2 {
+    color: #1a3d2b;
+    font-family: 'Libre Baskerville', serif;
+    font-size: 20px;
+    margin: 25px 0 20px;
+}
+
+.restaurant-edit-form h2:first-of-type {
+    margin-top: 0;
+}
+
+.edit-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.edit-form-group label {
+    color: #474447;
+    font-family: 'Manrope', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.edit-form-group input,
+.edit-form-group textarea,
+.edit-form-group select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px 15px;
+    border: 1px solid #e8dfd3;
+    border-radius: 12px;
+    background: #fff;
+    color: #474447;
+    font-family: 'Manrope', sans-serif;
+    font-size: 14px;
+    outline: none;
+}
+
+.edit-form-group input:focus,
+.edit-form-group textarea:focus,
+.edit-form-group select:focus {
+    border-color: #ff6e8e;
+    box-shadow: 0 0 0 3px rgba(255, 110, 142, .12);
+}
+
+.edit-form-group textarea {
+    resize: vertical;
+}
+
+.edit-form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.edit-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.edit-form-actions a,
+.edit-form-actions button {
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    font-family: 'Manrope', sans-serif;
+}
+
+@media (max-width: 600px) {
+    .restaurant-edit-form {
+        padding: 22px 17px;
+        margin: 20px 15px 45px;
+    }
+
+    .edit-form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .edit-form-actions {
+        flex-direction: column-reverse;
+    }
+
+    .edit-form-actions a,
+    .edit-form-actions button {
+        text-align: center;
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
+
+/* ===== MAPA DE UBICACIÓN DEL RESTAURANTE ===== */
+
+#business-location-map {
+    width: 100%;
+    height: 380px;
+    border-radius: 16px;
+    border: 1px solid #e8dfd3;
+    overflow: hidden;
+    z-index: 1;
+    margin-bottom: 15px;
+}
+
+.edit-map-description {
+    color: #777;
+    font-family: 'Manrope', sans-serif;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+@media (max-width: 600px) {
+    #business-location-map {
+        height: 300px;
+    }
+}
+
+.edit-photos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 16px;
+    margin: 20px 0;
+}
+
+.edit-photo-item {
+    overflow: hidden;
+    border: 1px solid #e8dfd3;
+    border-radius: 14px;
+    background: #fff;
+}
+
+.edit-photo-item img {
+    width: 100%;
+    height: 130px;
+    object-fit: cover;
+    display: block;
+}
+
+.edit-photo-item label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 12px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.edit-photo-item input {
+    width: auto;
+}
+
+
+
+/* =============================================
+   MID 47 - DETALLE DEL RESTAURANTE
+   Diseño editorial y gastronómico
+============================================= */
+
+/* CONTENEDOR PRINCIPAL */
+
+.main-content {
+    width: 100%;
+}
+
+/* =============================================
+   1. PRESENTACIÓN PRINCIPAL
+============================================= */
+
+.restaurant-detail {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 32px;
+    align-items: stretch;
+    margin: 40px 0 55px;
+}
+
+/* FOTOGRAFÍA PRINCIPAL */
+
+.detail-image {
+    width: 100%;
+    min-height: 430px;
+    height: 100%;
+    border-radius: 25px;
+    background-color: #dfe7c2;
+    background-size: cover;
+    background-position: center;
+    box-shadow: 0 12px 35px rgba(26, 61, 43, 0.09);
+}
+
+/* INFORMACIÓN DEL RESTAURANTE */
+
+.detail-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 19px;
+    padding: 38px;
+    background-color: #ffffff;
+    border: 1px solid rgba(26, 61, 43, 0.08);
+    border-radius: 25px;
+    box-shadow: 0 8px 28px rgba(26, 61, 43, 0.045);
+}
+
+/* CATEGORÍA */
+
+.detail-category {
+    display: inline-block;
+    background-color: #dfe7c2;
+    color: #1a3d2b;
+    padding: 9px 17px;
+    border-radius: 30px;
+    font-family: 'Manrope', sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* NOMBRE */
+
+.detail-info h1 {
+    font-family: 'Libre Baskerville', serif;
+    font-size: clamp(30px, 3vw, 44px);
+    line-height: 1.25;
+    color: #1a3d2b;
+    margin: 0;
+}
+
+/* DIRECCIÓN Y PRECIOS */
+
+.detail-info p {
+    font-family: 'Manrope', sans-serif;
+    color: #686b5f;
+    font-size: 14px;
+    line-height: 1.9;
+    margin: 0;
+}
+
+/* =============================================
+   2. SECCIONES GENERALES
+============================================= */
+
+.detail-section {
+    margin: 0 0 45px;
+    padding: 35px 40px;
+    background-color: #ffffff;
+    border: 1px solid rgba(26, 61, 43, 0.07);
+    border-radius: 24px;
+    box-shadow: 0 8px 28px rgba(26, 61, 43, 0.04);
+}
+
+/* TÍTULOS DE SECCIÓN */
+
+.detail-section h2 {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 25px;
+    line-height: 1.4;
+    color: #1a3d2b;
+    margin: 0 0 22px;
+}
+
+/* DESCRIPCIÓN */
+
+.detail-section > p {
+    font-family: 'Manrope', sans-serif;
+    color: #686b5f;
+    font-size: 14px;
+    line-height: 2;
+    margin: 0;
+}
+
+/* =============================================
+   3. GALERÍA DE FOTOGRAFÍAS
+============================================= */
+
+.detail-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 17px;
+}
+
+.detail-gallery-image {
+    width: 100%;
+    min-height: 210px;
+    border-radius: 17px;
+    background-color: #dfe7c2;
+    background-size: cover;
+    background-position: center;
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.detail-gallery-image:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(26, 61, 43, 0.13);
+}
+
+/* =============================================
+   4. UBICACIÓN Y CONTACTO
+============================================= */
+
+.detail-contact-item {
+    padding: 20px 0;
+    border-bottom: 1px solid #e9ecdf;
+}
+
+.detail-contact-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+/* SUBTÍTULOS */
+
+.detail-contact-item h3 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+    color: #1a3d2b;
+    margin: 0 0 12px;
+}
+
+/* INFORMACIÓN */
+
+.detail-contact-item p {
+    font-family: 'Manrope', sans-serif;
+    font-size: 14px;
+    line-height: 1.8;
+    color: #686b5f;
+    margin: 7px 0;
+}
+
+/* ENLACES */
+
+.detail-contact-item a {
+    display: inline-block;
+    font-family: 'Manrope', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: #a64f69;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.detail-contact-item a:hover {
+    color: #1a3d2b;
+    text-decoration: underline;
+}
+
+/* DÍAS Y HORARIOS */
+
+.detail-contact-item strong {
+    display: inline-block;
+    min-width: 110px;
+    color: #1a3d2b;
+    font-weight: 800;
+}
+
+/* =============================================
+   5. RESPONSIVE - TABLET
+============================================= */
+
+@media (max-width: 900px) {
+
+    .restaurant-detail {
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+
+    .detail-image {
+        min-height: 350px;
+    }
+
+    .detail-info {
+        padding: 25px;
+        gap: 15px;
+    }
+
+    .detail-info h1 {
+        font-size: 32px;
+    }
+
+    .detail-section {
+        padding: 30px;
+    }
+
+    .detail-gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+/* =============================================
+   6. RESPONSIVE - MÓVIL
+============================================= */
+
+@media (max-width: 650px) {
+
+    .restaurant-detail {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        margin: 25px 0 35px;
+    }
+
+    .detail-image {
+        min-height: 280px;
+        border-radius: 20px;
+    }
+
+    .detail-info {
+        padding: 26px;
+        border-radius: 20px;
+        gap: 15px;
+    }
+
+    .detail-info h1 {
+        font-size: 30px;
+    }
+
+    .detail-info p {
+        font-size: 13px;
+    }
+
+    .detail-section {
+        padding: 25px 22px;
+        margin-bottom: 25px;
+        border-radius: 19px;
+    }
+
+    .detail-section h2 {
+        font-size: 22px;
+    }
+
+    .detail-section > p {
+        font-size: 13px;
+    }
+
+    .detail-gallery {
+        grid-template-columns: 1fr;
+        gap: 13px;
+    }
+
+    .detail-gallery-image {
+        min-height: 230px;
+    }
+
+    .detail-contact-item {
+        padding: 17px 0;
+    }
+
+    .detail-contact-item strong {
+        min-width: 95px;
+    }
+
+}
+
+
+/* =================================
+   RESEÑAS DEL RESTAURANTE
+================================= */
+.review-accordion-title {
+    display: flex;
+    width: 100%;
+    cursor: pointer;
+    list-style: none;
+}
+
+.review-accordion-title::-webkit-details-marker {
+    display: none !important;
+}
+
+.review-accordion-title::marker {
+    content: "" !important;
+    display: none;
+}
+
+.review-accordion-title h2 {
+    margin: 0;
+    text-align: center;
+}
+#resenas {
+    background-color: var(--bg-soft);
+    padding: 30px;
+    border-radius: 22px;
+    margin: 40px 0;
+}
+
+#resenas h2 {
+    font-family: 'Libre Baskerville', serif;
+    color: var(--dark);
+    font-size: 1.7rem;
+    margin-bottom: 15px;
+}
+
+/* FORMULARIO */
+
+.review-form {
+    max-width: 750px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.review-form .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.review-form label {
+    color: var(--dark);
+    font-weight: 800;
+    font-size: 0.95rem;
+}
+
+.review-form input,
+.review-form textarea,
+.review-form select {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #ded8cc;
+    border-radius: 12px;
+    background-color: #fff;
+    color: var(--text);
+    font-family: 'Manrope', sans-serif;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.review-form input:focus,
+.review-form textarea:focus,
+.review-form select:focus {
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px rgba(142, 187, 23, 0.15);
+}
+
+.review-form textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.review-form input::placeholder,
+.review-form textarea::placeholder {
+    color: #aaa39a;
+}
+
+/* ERRORES DE VALIDACIÓN */
+
+.review-form small {
+    color: #d94343;
+    font-size: 0.85rem;
+}
+
+/* BOTÓN PUBLICAR */
+
+.review-form button {
+    align-self: flex-start;
+    border: none;
+    border-radius: 30px;
+    padding: 13px 25px;
+    background-color: var(--green);
+    color: white;
+    font-family: 'Manrope', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.review-form button:hover {
+    background-color: #729a0d;
+    transform: translateY(-2px);
+}
+
+/* MENSAJE DE ÉXITO */
+
+#resenas .success-message {
+    background-color: #e7f1d4;
+    color: #42651b;
+    padding: 13px 16px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+/* MENSAJE PARA INICIAR SESIÓN */
+
+#resenas > p {
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+#resenas > p a {
+    color: var(--green);
+    font-weight: 800;
+    text-decoration: none;
+}
+
+#resenas > p a:hover {
+    text-decoration: underline;
+}
+
+/* ADAPTACIÓN PARA CELULARES */
+
+@media (max-width: 760px) {
+    #resenas {
+        padding: 22px 16px;
+        margin: 30px 0;
+    }
+
+    #resenas h2 {
+        font-size: 1.4rem;
+    }
+
+    .review-form {
+        width: 100%;
+    }
+
+    .review-form button {
+        width: 100%;
+        align-self: stretch;
+    }
+}
+
+.error-message {
+    background-color: #fce5e5;
+    color: #b83232;
+    padding: 13px 16px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+
+/* =================================
+   SECCIÓN DE OPINIONES
+================================= */
+
+#opiniones {
+    margin: 35px 0;
+    padding: 28px;
+    background-color: var(--bg-soft);
+    border: 1px solid #eee6d9;
+    border-radius: 18px;
+}
+
+.reviews-list h3 {
+    color: var(--dark);
+    font-family: 'Libre Baskerville', serif;
+    font-size: 1.35rem;
+    margin: 0 0 22px;
+}
+
+/* TARJETA DE CADA RESEÑA */
+
+.review-card {
+    background-color: #fff;
+    border: 1px solid #eee6d9;
+    border-radius: 14px;
+    padding: 22px;
+    margin-bottom: 15px;
+}
+
+.review-card:last-child {
+    margin-bottom: 0;
+}
+
+.review-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+.review-card h4 {
+    color: var(--dark);
+    font-family: 'Manrope', sans-serif;
+    font-size: 1rem;
+    margin: 0 0 7px;
+}
+
+.review-author,
+.review-date {
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+.review-stars {
+    color: #d99b24;
+    letter-spacing: 2px;
+    white-space: nowrap;
+    font-size: 1rem;
+}
+
+.review-comment {
+    color: var(--text);
+    line-height: 1.7;
+    margin: 18px 0 12px;
+}
+
+.no-reviews {
+    color: var(--muted);
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* CELULARES */
+
+@media (max-width: 600px) {
+    #opiniones {
+        padding: 20px 16px;
+    }
+
+    .review-card {
+        padding: 18px;
+    }
+
+    .review-card-header {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+
+/* Enlaces del footer */
+footer a {
+    color: var(--dark);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+footer a:hover {
+    color: var(--black) !important;
+    text-decoration: none;
+}
