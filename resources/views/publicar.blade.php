@@ -112,6 +112,17 @@
 
                     @csrf
 
+                    @if ($errors->any())
+                        <div role="alert" style="margin: 0 0 1rem; padding: 1rem; border: 1px solid #dc2626; border-radius: 8px; color: #991b1b; background: #fef2f2;">
+                            <strong>Revisa la información del formulario:</strong>
+                            <ul style="margin: 0.5rem 0 0 1.25rem;">
+                                @foreach ($errors->all() as $error)
+                                    <li>{{ $error }}</li>
+                                @endforeach
+                            </ul>
+                        </div>
+                    @endif
+
                     <!-- INFORMACIÓN DEL ESTABLECIMIENTO -->
                     <div class="publish-form-group">
 
