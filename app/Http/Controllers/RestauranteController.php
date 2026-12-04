@@ -6,6 +6,7 @@ use App\Models\Imagen;
 use App\Models\Restaurante;
 use App\Models\Horario;
 use Illuminate\Http\Request;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 
 class RestauranteController extends Controller
@@ -16,6 +17,38 @@ class RestauranteController extends Controller
         if (!session()->has('usuario_id')) {
             return redirect()->route('acceso');
         }
+
+        // Normalizar las fotografías recibidas.
+        // Un input type="file" vacío puede llegar como UploadedFile con UPLOAD_ERR_NO_FILE.
+        // No debemos intentar guardar esos objetos porque no tienen archivo temporal real.
+        $photos = $request->file('photos', []);
+
+        if ($photos instanceof UploadedFile) {
+            $photos = [$photos];
+        }
+
+        if (!is_array($photos)) {
+            $photos = [];
+        }
+
+        $photos = array_values(array_filter($photos, function ($foto) {
+            return $foto instanceof UploadedFile
+                && $foto->getError() !== UPLOAD_ERR_NO_FILE;
+        }));
+
+        foreach ($photos as $foto) {
+            if (!$foto->isValid() || $foto->getRealPath() === false || $foto->getRealPath() === '') {
+                return back()
+                    ->withErrors([
+                        'photos' => 'No se pudo cargar una de las fotografías. Vuelve a seleccionarla. Detalle: ' . $foto->getErrorMessage()
+                    ])
+                    ->withInput();
+            }
+        }
+
+        // Actualizar la colección de archivos para que la validación ignore
+        // los campos de archivo que llegaron vacíos desde el navegador.
+        $request->files->set('photos', $photos);
 
         // Validar los datos del formulario
         $datos = $request->validate([
@@ -97,7 +130,7 @@ class RestauranteController extends Controller
         }
 
         // Guardar el restaurante, sus fotografías y sus horarios
-        DB::transaction(function () use ($datos, $request, $diasSemana) {
+        DB::transaction(function () use ($datos, $photos, $diasSemana) {
 
             $restaurante = Restaurante::create([
                 'id_usuario' => session('usuario_id'),
@@ -122,20 +155,20 @@ class RestauranteController extends Controller
                 'estatus' => false,
             ]);
 
-            // Guardar las fotografías
-            if ($request->hasFile('photos')) {
+            // Guardar únicamente fotografías válidas y con archivo temporal real.
+            foreach ($photos as $foto) {
+                $ruta = $foto->store('restaurantes', 'public');
 
-                foreach ($request->file('photos') as $foto) {
-
-                    $ruta = $foto->store('restaurantes', 'public');
-
-                    Imagen::create([
-                        'id_restaurante' => $restaurante->id_restaurante,
-                        'ruta' => 'storage/' . $ruta,
-                        'texto_alternativo' => 'Fotografía de ' . $restaurante->nombre,
-                        'uso' => Imagen::USO_RESTAURANTE,
-                    ]);
+                if (!$ruta) {
+                    throw new \RuntimeException('No fue posible guardar una fotografía del restaurante.');
                 }
+
+                Imagen::create([
+                    'id_restaurante' => $restaurante->id_restaurante,
+                    'ruta' => 'storage/' . $ruta,
+                    'texto_alternativo' => 'Fotografía de ' . $restaurante->nombre,
+                    'uso' => Imagen::USO_RESTAURANTE,
+                ]);
             }
 
             // Guardar los horarios de los siete días
